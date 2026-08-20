@@ -1,0 +1,25 @@
+{
+  "name": "customer-engagement-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.3",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "pnpm --filter \"@customer-engagement/shared-types\" --filter \"@customer-engagement/validation\" run build",
+    "build:packages": "pnpm --filter \"@customer-engagement/shared-types\" --filter \"@customer-engagement/validation\" run build",
+    "dev:api": "pnpm --filter @customer-engagement/backend run dev",
+    "dev:worker": "pnpm --filter @customer-engagement/backend run dev:worker",
+    "dev:web": "pnpm --filter @customer-engagement/frontend run dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  }
+}

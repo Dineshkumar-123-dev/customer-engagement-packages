@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+coverage/
+tmp/
+.env
+.env.local
+*.log
+
+# The two apps are their own git repositories, versioned and deployed
+# independently (see customer-engagement-backend/README.md). Tracking them here
+# too would add them as bare gitlinks — a nested pointer with no submodule
+# config, which clones as an empty directory. This repo covers what nothing else
+# did: packages/, the workspace config, and the lockfile.
+customer-engagement-backend/
+customer-engagement-frontend/

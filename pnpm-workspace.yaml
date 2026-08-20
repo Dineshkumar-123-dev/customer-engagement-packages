@@ -1,0 +1,21 @@
+packages:
+  - 'packages/*'
+  - 'customer-engagement-backend'
+  - 'customer-engagement-frontend'
+
+# pnpm 10 blocks dependency lifecycle scripts unless they are named here.
+# These four legitimately need theirs: esbuild (tsx's compiler) and
+# unrs-resolver/sharp (Next.js native bindings) link a platform binary, and
+# mongodb-memory-server fetches the mongod binary used by the test suite.
+onlyBuiltDependencies:
+  - esbuild
+  - mongodb-memory-server
+  - sharp
+  - unrs-resolver
+
+# The backend parses its environment with zod directly and the validation
+# package exports zod schemas the backend then feeds to its `validate`
+# middleware. Two different zod copies would type-check as two unrelated
+# `ZodType`s, so pin one instance for the whole workspace.
+overrides:
+  zod: ^3.23.8
