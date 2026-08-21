@@ -14,3 +14,6 @@ tmp/
 # did: packages/, the workspace config, and the lockfile.
 customer-engagement-backend/
 customer-engagement-frontend/
+
+# stray screenshot, kept locally only
+shot.png
