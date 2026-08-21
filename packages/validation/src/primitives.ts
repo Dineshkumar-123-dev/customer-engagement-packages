@@ -31,6 +31,9 @@ export const messageLogStatusSchema = z.enum(['queued', 'sent', 'delivered', 'fa
 
 export const responseMatchStatusSchema = z.enum(['matched', 'unmatched']);
 
+/** Wider than `channelSchema`: a reply can also be one a team member typed in. */
+export const responseChannelSchema = z.enum(['sms', 'email', 'manual']);
+
 export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 128;
 

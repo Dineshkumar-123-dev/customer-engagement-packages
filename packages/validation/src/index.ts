@@ -20,6 +20,7 @@ export {
   campaignStatusSchema,
   messageLogStatusSchema,
   responseMatchStatusSchema,
+  responseChannelSchema,
   passwordSchema,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,
@@ -32,6 +33,9 @@ export type { PaginationQuery } from './primitives.js';
 
 export { loginSchema, changePasswordSchema, updateProfileSchema } from './auth.schema.js';
 export type { LoginInput, ChangePasswordInput, UpdateProfileInput } from './auth.schema.js';
+
+export { acceptInviteSchema } from './invite.schema.js';
+export type { AcceptInviteInput } from './invite.schema.js';
 
 export { createRoleSchema, updateRoleSchema } from './role.schema.js';
 export type { CreateRoleInput, UpdateRoleInput } from './role.schema.js';

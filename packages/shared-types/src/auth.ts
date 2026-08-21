@@ -42,7 +42,13 @@ export interface PermissionModule {
   permissions: PermissionDescriptor[];
 }
 
-export type UserStatus = 'active' | 'disabled';
+/**
+ * `invited` is the pre-activation state: the account exists and holds a role,
+ * but its password is an inert random placeholder until the invite link is
+ * accepted. `authService.login` rejects any non-`active` status, so an invited
+ * account cannot be logged into (see `invite.service.ts`).
+ */
+export type UserStatus = 'active' | 'disabled' | 'invited';
 
 /**
  * A role as referenced from a user record — enough to name and badge it,
@@ -67,6 +73,16 @@ export interface RoleDetail extends RoleSummary {
   createdAt: string;
   /** ISO-8601. */
   updatedAt: string;
+}
+
+/**
+ * `GET /invites/:token` — just enough to greet the visitor on the accept page.
+ * Deliberately minimal: this endpoint is public, so it must not leak the role,
+ * status, or anything else about the account behind an unaccepted token.
+ */
+export interface InviteDetail {
+  name: string;
+  email: string;
 }
 
 /**
@@ -99,10 +115,14 @@ export interface UserSummary {
 }
 
 /**
- * The response to `POST /users` only. `initialPassword` is echoed back exactly
- * once, at creation, because CD-6 removed email invites and there is no other
- * channel to hand the credential to the admin — it is never readable again.
+ * The response to `POST /users` and `POST /users/:id/resend-invite`.
+ *
+ * No password is returned any more: the account is created `invited` with an
+ * inert placeholder hash, and the user sets their own password through the
+ * emailed invite link. `inviteEmailSent` reports whether that email actually
+ * went out — a false here means the account exists but nobody has been told,
+ * so the admin needs to resend rather than assume it worked.
  */
 export interface CreatedUser extends UserSummary {
-  initialPassword: string;
+  inviteEmailSent: boolean;
 }

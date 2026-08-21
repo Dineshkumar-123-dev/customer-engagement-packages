@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   objectIdSchema,
   paginationQueryObject,
+  responseChannelSchema,
   responseMatchStatusSchema,
   stripBlankFields,
 } from './primitives.js';
@@ -9,6 +10,8 @@ import {
 const responseListQueryObject = paginationQueryObject.extend({
   /** `unmatched` is the manual-assignment queue. */
   matchStatus: responseMatchStatusSchema.optional(),
+  /** Narrows the inbox to one reply channel. */
+  channel: responseChannelSchema.optional(),
   /** Filters on when the reply was received; both bounds are inclusive. */
   dateFrom: z.coerce.date().optional(),
   dateTo: z.coerce.date().optional(),

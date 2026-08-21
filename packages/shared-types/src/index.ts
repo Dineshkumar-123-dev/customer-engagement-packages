@@ -12,6 +12,7 @@ export type {
   PermissionDescriptor,
   PermissionModule,
   UserStatus,
+  InviteDetail,
   RoleSummary,
   RoleDetail,
   AuthUser,

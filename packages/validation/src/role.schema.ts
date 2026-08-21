@@ -23,12 +23,46 @@ const roleObject = z.object({
 export const createRoleSchema = z.preprocess(stripBlankFields, roleObject);
 
 /**
+ * `stripBlankFields`, but `description` is left alone.
+ *
+ * On create, blank and absent mean the same thing. On update they do not: a
+ * cleared description box is an instruction to remove the text, and stripping
+ * it would silently discard that edit and leave the old value in place. Every
+ * other field keeps the shared blank-is-absent behaviour.
+ */
+function stripBlanksKeepingDescription(value: unknown): unknown {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return value;
+  }
+  const input = value as Record<string, unknown>;
+  // `undefined` is dropped by stripBlankFields, so this hides description from it.
+  const out = stripBlankFields({ ...input, description: undefined }) as Record<string, unknown>;
+  if ('description' in input) out.description = input.description;
+  return out;
+}
+
+/**
  * Every field optional so the editor can PATCH a single change. `isSystem` and
  * `slug` are absent by design: the first is set at seed time and guards the
  * Super Admin role, the second is derived from the name at creation and stays
  * fixed so a rename can't break a lookup by slug.
+ *
+ * `description` additionally accepts `null` or `''` to clear it — the column is
+ * nullable and `role.repository.ts` already writes `null`, so this is the only
+ * piece that was missing.
  */
-export const updateRoleSchema = z.preprocess(stripBlankFields, roleObject.partial());
+export const updateRoleSchema = z.preprocess(
+  stripBlanksKeepingDescription,
+  roleObject.partial().extend({
+    description: z
+      .string()
+      .trim()
+      .max(500, 'Description is too long.')
+      .nullable()
+      .optional()
+      .transform((value) => (value === '' ? null : value)),
+  }),
+);
 
 export type CreateRoleInput = z.infer<typeof createRoleSchema>;
 export type UpdateRoleInput = z.infer<typeof updateRoleSchema>;

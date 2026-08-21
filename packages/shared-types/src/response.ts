@@ -1,7 +1,11 @@
 /** Inbound customer replies (E11) — matched to a customer, or queued for manual assignment. */
 
-/** `sms` arrives via the provider webhook; `manual` is typed in by a team member (E11-S3). */
-export type ResponseChannel = 'sms' | 'manual';
+/**
+ * `sms` arrives via the Twilio webhook, `email` via the inbound-mail poller
+ * (`src/providers/inboundEmail`), and `manual` is typed in by a team member
+ * (E11-S3) for a reply that came in out of band.
+ */
+export type ResponseChannel = 'sms' | 'email' | 'manual';
 
 /**
  * `unmatched` covers both "no customer has this number" and "more than one
